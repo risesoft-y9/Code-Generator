@@ -90,20 +90,6 @@ spring:
         view:
             prefix: /WEB-INF/jsp/
             suffix: .jsp
-    redis:
-        database: 8
-        host: localhost
-        password: 111111
-        port: 6379
-        lettuce:
-            pool:
-                max-active: 8
-                max-idle: 8
-                max-wait: -1
-                min-idle: 0
-            shutdown-timeout: 100ms
-        ssl: false
-        timeout: 10000
 y9:
     systemName: code
     internalIp: 192.168.x.x,10.x.x.x,172.20.x.x
@@ -165,10 +151,6 @@ y9:
             enabled: true
             # kafka, api
             reportMethod: kafka
-        session:
-            redis:
-                enabled: true
-                maxInactiveIntervalInSeconds: 3600
         security:
             enabled: true
             cors:
