@@ -9,7 +9,7 @@ const specialRequest = Request2();
 export const saveIndexList = async (params) => {
     const data = JSON.stringify(params);
     return await specialRequest({
-        url: '/vue/rest/codeIndex/saveIndexList',
+        url: '/api/rest/codeIndex/saveIndexList',
         method: 'POST',
         cType: false,
         data: data
@@ -19,7 +19,7 @@ export const saveIndexList = async (params) => {
 // 根据实体Id查字段
 export const getIndexList = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeIndex/findByEntityId',
+        url: '/api/rest/codeIndex/findByEntityId',
         method: 'GET',
         cType: false,
         params: {'codeEntityId': params}
@@ -28,7 +28,7 @@ export const getIndexList = async (params) => {
 // 验证索引名称是否重复
 export const verifyIndexName = async (indexName,codeEntityId) => {
     return await systemRequest({
-        url: '/vue/rest/codeIndex/indexHasExists',
+        url: '/api/rest/codeIndex/indexHasExists',
         method: 'GET',
         cType: false,
         params: {
@@ -39,7 +39,7 @@ export const verifyIndexName = async (indexName,codeEntityId) => {
 };
 export const deleteIndex = async (id) => {
     return await systemRequest({
-        url: '/vue/rest/codeIndex/deleteById',
+        url: '/api/rest/codeIndex/deleteById',
         method: 'GET',
         cType: false,
         params: {

@@ -17,7 +17,7 @@ import net.risesoft.y9.Y9LoginUserHolder;
 
 @RequiredArgsConstructor
 @Controller
-@RequestMapping("/vue/rest/main")
+@RequestMapping("/api/rest/main")
 public class MainController {
 
     private final OrgUnitApi orgUnitApi;

@@ -31,7 +31,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rest/codeField", produces = "application/json")
+@RequestMapping(value = "/api/rest/codeField", produces = "application/json")
 public class Y9CodeFieldController {
 
     private final Y9CodeFieldService y9CodeFieldService;

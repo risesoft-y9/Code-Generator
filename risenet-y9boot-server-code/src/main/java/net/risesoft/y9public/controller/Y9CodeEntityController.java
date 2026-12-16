@@ -29,7 +29,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rest/codeEntity", produces = "application/json")
+@RequestMapping(value = "/api/rest/codeEntity", produces = "application/json")
 public class Y9CodeEntityController {
 
     private final Y9CodeEntityService y9CodeEntityService;

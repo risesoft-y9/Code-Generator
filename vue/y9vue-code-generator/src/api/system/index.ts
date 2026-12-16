@@ -7,7 +7,7 @@ const specialRequest = SpecialRequest();
 // 系统列表
 export const getSystemList = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeSystem/systemPage',
+        url: '/api/rest/codeSystem/systemPage',
         method: 'GET',
         cType: false,
         params: params
@@ -17,7 +17,7 @@ export const getSystemList = async (params) => {
 // 系统详情
 export const getSystemInfo = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeSystem/findById',
+        url: '/api/rest/codeSystem/findById',
         method: 'GET',
         cType: false,
         params: { id: params }
@@ -27,7 +27,7 @@ export const getSystemInfo = async (params) => {
 // 新增系统
 export const saveSystemList = async (params) => {
     return await specialRequest({
-        url: '/vue/rest/codeSystem/saveCodeSystemList',
+        url: '/api/rest/codeSystem/saveCodeSystemList',
         method: 'POST',
         cType: false,
         data: params
@@ -37,7 +37,7 @@ export const saveSystemList = async (params) => {
 // 批量新增系统
 export const saveSystem = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeSystem/saveOrUpdate',
+        url: '/api/rest/codeSystem/saveOrUpdate',
         method: 'POST',
         cType: false,
         params: params
@@ -46,7 +46,7 @@ export const saveSystem = async (params) => {
 // 删除系统
 export const deleteSystem = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeSystem/deleteById',
+        url: '/api/rest/codeSystem/deleteById',
         method: 'DELETE',
         cType: false,
         params: { id: params }

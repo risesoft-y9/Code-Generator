@@ -174,8 +174,8 @@ y9:
                 allowBasicAuthentication: true
                 allowFormEncodedBodyParameter: true
                 allowUriQueryParameter: true
-                #- 单点登录保护的路径,多个路径以英文逗号分隔,如/vue/*,/admin/*
-                protectedUrlPatterns: /vue/*
+                #- 单点登录保护的路径,多个路径以英文逗号分隔,如 /api/*
+                protectedUrlPatterns: /api/*
                 opaque:
                     #- 客户端唯一标示,由认证服务提供商分配
                     client-id: clientid_oidc

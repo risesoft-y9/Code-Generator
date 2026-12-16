@@ -19,11 +19,11 @@ import settings from "@/settings";
 import axios from "axios";
 const options = {
   // target: 'http://192.168.3.218:7056/archives',
-  // target: import.meta.env.VUE_APP_CONTEXT + 'vue/files/chunk', // '//jsonplaceholder.typicode.com/posts/',
+  // target: import.meta.env.VUE_APP_CONTEXT + 'api/files/chunk', // '//jsonplaceholder.typicode.com/posts/',
   // target: 'http://192.168.3.171:7056/archives/vue/files/chunk',
   // target: '/api/vue/files?archivesId=1',
   // target: '/boot/uploader/chunk',
-  // target: import.meta.env.VUE_APP_CONTEXT + 'vue/files/chunk', // '//jsonplaceholder.typicode.com/posts/',
+  // target: import.meta.env.VUE_APP_CONTEXT + 'api/files/chunk', // '//jsonplaceholder.typicode.com/posts/',
   testChunks: true,
   headers: {
     //'Content-Type': 'multipart/form-data',

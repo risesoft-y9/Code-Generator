@@ -16,7 +16,7 @@ const specialRequest = Request2();
 export const saveFields = async (params) => {
     const data = JSON.stringify(params);
     return await specialRequest({
-        url: '/vue/rest/codeField/saveFieldList',
+        url: '/api/rest/codeField/saveFieldList',
         method: 'POST',
         cType: false,
         data: data
@@ -26,7 +26,7 @@ export const saveFields = async (params) => {
 // 根据实体Id查字段
 export const getFieldsList = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeField/findByEntityId',
+        url: '/api/rest/codeField/findByEntityId',
         method: 'GET',
         cType: false,
         params: { entityId: params }
@@ -36,7 +36,7 @@ export const getFieldsList = async (params) => {
 //根据实体Id和字段名称查字段
 export const getFieldsSearchList = async (params, name) => {
     return await systemRequest({
-        url: '/vue/rest/codeField/findByEntityIdAndName',
+        url: '/api/rest/codeField/findByEntityIdAndName',
         method: 'GET',
         cType: false,
         params: { entityId: params, name: name }
@@ -46,7 +46,7 @@ export const getFieldsSearchList = async (params, name) => {
 // 删除字段
 export const deleteField = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeField/deleteById',
+        url: '/api/rest/codeField/deleteById',
         method: 'DELETE',
         cType: false,
         params: { id: params }
@@ -55,7 +55,7 @@ export const deleteField = async (params) => {
 
 export const deleteFields = async (params) => {
     return await systemRequest({
-        url: '/vue/rest/codeField/deleteByIds',
+        url: '/api/rest/codeField/deleteByIds',
         method: 'DELETE',
         cType: false,
         params: { ids: params }

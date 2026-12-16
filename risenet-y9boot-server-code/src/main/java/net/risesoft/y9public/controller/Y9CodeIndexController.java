@@ -29,7 +29,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @Validated
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rest/codeIndex", produces = "application/json")
+@RequestMapping(value = "/api/rest/codeIndex", produces = "application/json")
 public class Y9CodeIndexController {
 
     private final Y9CodeIndexService codeIndexService;

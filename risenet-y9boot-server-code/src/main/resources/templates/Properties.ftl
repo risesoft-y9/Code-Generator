@@ -157,8 +157,8 @@ y9:
                 allowBasicAuthentication: true
                 allowFormEncodedBodyParameter: true
                 allowUriQueryParameter: true
-                #- 单点登录保护的路径,多个路径以英文逗号分隔,如${r'/vue/*,/admin/*'}
-                protectedUrlPatterns: ${r'/vue/*'}
+                #- 单点登录保护的路径,多个路径以英文逗号分隔,如 ${r'/api/*'}
+                protectedUrlPatterns: ${r'/api/*'}
                 opaque:
                     #- 客户端唯一标示,由认证服务提供商分配
                     client-id: clientid
@@ -327,8 +327,8 @@ y9:
                 allowBasicAuthentication: true
                 allowFormEncodedBodyParameter: true
                 allowUriQueryParameter: true
-                #- 单点登录保护的路径,多个路径以英文逗号分隔,如${r'/vue/*,/admin/*'}
-                protectedUrlPatterns: ${r'/vue/*'}
+                #- 单点登录保护的路径,多个路径以英文逗号分隔,如 ${r'/api/*'}
+                protectedUrlPatterns: ${r'/api/*'}
                 opaque:
                     #- 客户端唯一标示,由认证服务提供商分配
                     client-id: clientid

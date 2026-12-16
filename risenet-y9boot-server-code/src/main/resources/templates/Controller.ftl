@@ -24,7 +24,7 @@ import net.risesoft.${codeEntity.tenanted?string('', 'y9public.')}service.${code
  */
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rest/${codeEntity.name?uncap_first}", produces = "application/json")
+@RequestMapping(value = "/api/rest/${codeEntity.name?uncap_first}", produces = "application/json")
 public class ${codeEntity.name?cap_first}Controller {
 
     private final ${codeEntity.name?cap_first}Service ${codeEntity.name?uncap_first}Service;

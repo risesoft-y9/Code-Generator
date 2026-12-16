@@ -51,7 +51,7 @@
         showSize: true, //是否显示体积大小
         isClear: false, //每次选择是否清除上一次文件
         trueProgressBar: false, //是否需要根据文件大小展示进度条,如果是true需要在axios添加onUploadProgress属性
-        url: 'https://vue.youshengyun.com/flowableUI/vue/attachment/upload?access_token=AT-703-HRPyygHA0Wb3cqiA7qp4uG2-jJ4sgF-c', //上传url
+        url: 'https://vue.youshengyun.com/flowableUI/api/attachment/upload?access_token=AT-703-HRPyygHA0Wb3cqiA7qp4uG2-jJ4sgF-c', //上传url
         formData: {
             processSerialNumber: 1532425927554764800,
             processInstanceId: '',

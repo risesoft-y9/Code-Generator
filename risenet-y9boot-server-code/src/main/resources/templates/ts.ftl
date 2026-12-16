@@ -12,7 +12,7 @@ const ${codeEntity.name?uncap_first}Request = Request();
  */
 export const pageList = async ({ page, rows }) => {
     return await ${codeEntity.name?uncap_first}Request({
-        url: "/vue/rest/${codeEntity.name?uncap_first}/page",
+        url: "/api/rest/${codeEntity.name?uncap_first}/page",
         method: 'GET',
         cType: false,
         params: { 'page': page, 'size': rows }
@@ -33,7 +33,7 @@ export const pageSearch = async ({ name, page, rows }) => {
         'size': rows
     };
     return await ${codeEntity.name?uncap_first}Request({
-url: "/vue/rest/${codeEntity.name?uncap_first}/pageSearch",
+url: "/api/rest/${codeEntity.name?uncap_first}/pageSearch",
         method: 'GET',
         cType: false,
         params: params,
@@ -48,7 +48,7 @@ url: "/vue/rest/${codeEntity.name?uncap_first}/pageSearch",
 export const saveOrUpdate = async (params) => {
     const data = qs.stringify(params);
     return await ${codeEntity.name?uncap_first}Request({
-        url: "/vue/rest/${codeEntity.name?uncap_first}/saveOrUpdate",
+        url: "/api/rest/${codeEntity.name?uncap_first}/saveOrUpdate",
         method: 'POST',
         cType: false,
         data: data
@@ -66,7 +66,7 @@ export const deleteById = async (id) => {
     };
     const data = qs.stringify(params);
     return await ${codeEntity.name?uncap_first}Request({
-        url: "/vue/rest/${codeEntity.name?uncap_first}/deleteById",
+        url: "/api/rest/${codeEntity.name?uncap_first}/deleteById",
         method: 'POST',
         cType: false,
         data: data,
@@ -83,7 +83,7 @@ export const deleteByIds = async (ids) => {
         ids: ids,
     };
     return await ${codeEntity.name?uncap_first}Request({
-        url: '/vue/rest/${codeEntity.name?uncap_first}/deleteByIds',
+        url: '/api/rest/${codeEntity.name?uncap_first}/deleteByIds',
         method: 'GET',
         cType: false,
         params: params
@@ -97,7 +97,7 @@ export const deleteByIds = async (ids) => {
  */
 export const findById = async (id) => {
     return await ${codeEntity.name?uncap_first}Request({
-        url: "/vue/rest/${codeEntity.name?uncap_first}/findById",
+        url: "/api/rest/${codeEntity.name?uncap_first}/findById",
         method: 'GET',
         cType: false,
         params: { 'id': id },

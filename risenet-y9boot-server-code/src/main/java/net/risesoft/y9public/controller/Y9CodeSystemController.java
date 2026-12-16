@@ -28,7 +28,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/rest/codeSystem", produces = "application/json")
+@RequestMapping(value = "/api/rest/codeSystem", produces = "application/json")
 public class Y9CodeSystemController {
 
     private final Y9CodeSystemService y9CodeSystemService;

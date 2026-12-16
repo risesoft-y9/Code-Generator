@@ -5,7 +5,7 @@ const systemRequest = Request();
 // 生成代码
 export const generateCode = async (params) => {
     return await systemRequest({
-        url: '/vue/code/system',
+        url: '/api/code/system',
         method: 'POST',
         cType: false,
         params: { codeSystemId: params }
@@ -15,7 +15,7 @@ export const generateCode = async (params) => {
 // 生成代码
 export const generateEntity = async (params) => {
     return await systemRequest({
-        url: '/vue/code/entity',
+        url: '/api/code/entity',
         method: 'POST',
         cType: false,
         params: { codeEntityId: params }
@@ -25,7 +25,7 @@ export const generateEntity = async (params) => {
 // 代码生成导出
 export const download = async (params) => {
     return await systemRequest({
-        url: '/vue/download/system',
+        url: '/api/download/system',
         responseType: 'blob',
         method: 'GET',
         cType: false,
@@ -35,7 +35,7 @@ export const download = async (params) => {
 // 代码生成导出
 export const downloadEntity = async (params) => {
     return await systemRequest({
-        url: '/vue/download/entity',
+        url: '/api/download/entity',
         responseType: 'blob',
         method: 'GET',
         cType: false,

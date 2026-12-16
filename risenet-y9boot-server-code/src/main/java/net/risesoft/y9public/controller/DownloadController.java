@@ -21,7 +21,7 @@ import net.risesoft.y9public.service.Y9FileStoreService;
 @Slf4j
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/vue/download")
+@RequestMapping("/api/download")
 public class DownloadController {
 
     private final Y9CodeSystemService y9CodeSystemService;

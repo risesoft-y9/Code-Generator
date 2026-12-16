@@ -50,7 +50,7 @@ const state = reactive({
     showSize: true,//是否显示体积大小
     isClear: false,//每次选择是否清除上一次文件
     trueProgressBar: true,//是否需要根据文件大小展示进度条,如果是true需要在axios添加onUploadProgress属性
-    url: 'https://vue.youshengyun.com/flowableUI/vue/attachment/upload?access_token=AT-1110-2uW6pCHF6Z3BDYr-CQhYTeT9nc-JBn7H',//上传url
+    url: 'https://vue.youshengyun.com/flowableUI/api/attachment/upload?access_token=AT-1110-2uW6pCHF6Z3BDYr-CQhYTeT9nc-JBn7H',//上传url
     formData: {
         processSerialNumber: 1532425927554764800,
         processInstanceId: '',

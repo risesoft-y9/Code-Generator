@@ -44,7 +44,7 @@ import net.risesoft.y9public.util.ZipFilesUtil;
 @Slf4j
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/vue/code")
+@RequestMapping(value = "/api/code")
 public class CodeController {
 
     private final Y9CodeSystemService y9CodeSystemService;
