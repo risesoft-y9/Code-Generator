@@ -1,6 +1,8 @@
 package net.risesoft.y9public.controller;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,7 +25,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import net.risesoft.model.user.UserInfo;
 import net.risesoft.pojo.Y9Result;
-import net.risesoft.y9.Y9Context;
 import net.risesoft.y9.Y9LoginUserHolder;
 import net.risesoft.y9public.entity.Y9CodeEntity;
 import net.risesoft.y9public.entity.Y9CodeField;
@@ -94,9 +95,7 @@ public class CodeController {
             File to = new File(toPath);
             ZipFilesUtil.saveZipFile(from, to);
 
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), userInfo.getLoginName(), codeSystem.getName());
-            uploadZipFile(to, fullPath, codeSystem, null);
+            uploadZipFile(to, codeSystem, null);
 
         } catch (Exception e) {
             LOGGER.error("生成失败！", e);
@@ -150,9 +149,7 @@ public class CodeController {
             File to = new File(toPath);
             ZipFilesUtil.saveZipFile(from, to);
 
-            String fullPath =
-                Y9FileStore.buildPath(Y9Context.getSystemName(), userInfo.getLoginName(), codeEntity.getName());
-            uploadZipFile(to, fullPath, codeSystem, codeEntity);
+            uploadZipFile(to, codeSystem, codeEntity);
 
         } catch (Exception e) {
             LOGGER.error("生成失败！", e);
@@ -201,21 +198,19 @@ public class CodeController {
     }
 
     /** 将zip包上传服务器 */
-    private void uploadZipFile(File to, String fullPath, Y9CodeSystem codeSystem, Y9CodeEntity codeEntity)
-        throws Exception {
+    private void uploadZipFile(File to, Y9CodeSystem codeSystem, Y9CodeEntity codeEntity) throws Exception {
 
         String fileName = codeEntity != null ? codeEntity.getName() : codeSystem.getName();
 
-        String fileStoreId;
-        if (StringUtils.isBlank(codeSystem.getFileStoreId())) {
-            Y9FileStore y9FileStore = y9FileStoreService.uploadFile(to, fullPath, fileName + ".zip");
-            fileStoreId = y9FileStore.getId();
-        } else {
-            Y9FileStore y9FileStore = y9FileStoreService.getById(codeSystem.getFileStoreId());
-            y9FileStore = y9FileStore == null ? y9FileStoreService.uploadFile(to, fullPath, fileName + ".zip")
-                : y9FileStoreService.uploadFileReplace(codeSystem.getFileStoreId(), to);
-            fileStoreId = y9FileStore.getId();
+        String existingFileStoreId = codeSystem.getFileStoreId();
+        Y9FileStore existingFile =
+            StringUtils.isBlank(existingFileStoreId) ? null : y9FileStoreService.getById(existingFileStoreId);
+        Y9FileStore y9FileStore;
+        try (InputStream inputStream = new FileInputStream(to)) {
+            y9FileStore = existingFile == null ? y9FileStoreService.uploadFile(inputStream, fileName + ".zip")
+                : y9FileStoreService.uploadFileReplace(existingFileStoreId, inputStream);
         }
+        String fileStoreId = y9FileStore.getId();
 
         if (codeEntity != null) {
             codeEntity.setFileStoreId(fileStoreId);
